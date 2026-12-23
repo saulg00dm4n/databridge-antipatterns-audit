@@ -1,0 +1,2 @@
+ImportResult(status='SUCCESS', imported=2, errors=(), conflicts=())
+{'count': 2, 'total': 30}

@@ -1,3 +1,4 @@
+test_conflict_returns_partial_and_records_conflict (test_investigation.InvestigationTests) ... ok
 test_db01_duplicate_key_conflict_not_silently_appended (test_investigation.InvestigationTests) ... ok
 test_db01_invalid_line_reported_not_success (test_investigation.InvestigationTests) ... ok
 test_exact_duplicate_does_not_increase_total (test_investigation.InvestigationTests) ... ok
@@ -9,6 +10,6 @@ test_repeat (test_smoke.ImportTests) ... ok
 test_separate_sources (test_smoke.ImportTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.002s
+Ran 10 tests in 0.001s
 
 OK

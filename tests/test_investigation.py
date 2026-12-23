@@ -41,3 +41,13 @@ class InvestigationTests(unittest.TestCase):
         self.app.runner.run("J2", "station-b", ["A,25"])
         self.assertEqual(self.app.analytics.summary("station-a")["total"], 10)
         self.assertEqual(self.app.analytics.summary("station-b")["total"], 25)
+
+    def test_conflict_returns_partial_and_records_conflict(self):
+        first = self.app.runner.run("J1", "station-a", ["A,10"])
+        self.assertEqual(first.status, "SUCCESS")
+
+        second = self.app.runner.run("J2", "station-a", ["A,20", "B,30"])
+        self.assertEqual(second.status, "PARTIAL")
+        self.assertEqual(second.imported, 1)
+        self.assertEqual(len(second.conflicts), 1)
+        self.assertEqual(self.app.analytics.summary("station-a"), {"count": 2, "total": 40})
