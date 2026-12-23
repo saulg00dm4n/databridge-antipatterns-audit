@@ -1,8 +1,15 @@
 from .importer import ImportResult
 
+
 class JobRegistry:
     def __init__(self):
         self._jobs = set()
+
+    def is_completed(self, job_id):
+        return job_id in self._jobs
+
+    def mark_completed(self, job_id):
+        self._jobs.add(job_id)
 
     def register(self, job_id):
         if job_id in self._jobs:
@@ -10,12 +17,17 @@ class JobRegistry:
         self._jobs.add(job_id)
         return True
 
+
 class JobRunner:
     def __init__(self, registry, importer):
         self.registry = registry
         self.importer = importer
 
     def run(self, job_id, source, lines):
-        if not self.registry.register(job_id):
+        if hasattr(self.registry, "is_completed") and self.registry.is_completed(job_id):
             return ImportResult("SKIPPED", 0)
-        return self.importer.load(source, lines)
+
+        result = self.importer.load(source, lines)
+        if result.status == "SUCCESS" and hasattr(self.registry, "mark_completed"):
+            self.registry.mark_completed(job_id)
+        return result
