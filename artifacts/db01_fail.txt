@@ -1,0 +1,8 @@
+test_import (test_smoke.ImportTests) ... ok
+test_repeat (test_smoke.ImportTests) ... ok
+test_separate_sources (test_smoke.ImportTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
