@@ -1,0 +1,1 @@
+JobRunner.run → JobRegistry.register → ImportService.load → CsvDecoder.decode → ReadingStore.save → Analytics.summary, граница: память процесса без БД и сети.
