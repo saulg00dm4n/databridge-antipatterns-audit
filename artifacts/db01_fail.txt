@@ -1,8 +1,26 @@
+test_db01_duplicate_key_conflict_not_silently_appended (test_investigation.InvestigationTests) ... FAIL
+test_db01_invalid_line_reported_not_success (test_investigation.InvestigationTests) ... FAIL
 test_import (test_smoke.ImportTests) ... ok
 test_repeat (test_smoke.ImportTests) ... ok
 test_separate_sources (test_smoke.ImportTests) ... ok
 
+======================================================================
+FAIL: test_db01_duplicate_key_conflict_not_silently_appended (test_investigation.InvestigationTests)
 ----------------------------------------------------------------------
-Ran 3 tests in 0.000s
+Traceback (most recent call last):
+  File "D:\оп 5\02\02_databridge_python\tests\test_investigation.py", line 13, in test_db01_duplicate_key_conflict_not_silently_appended
+    self.assertEqual(summary["count"], 1)
+AssertionError: 2 != 1
 
-OK
+======================================================================
+FAIL: test_db01_invalid_line_reported_not_success (test_investigation.InvestigationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\оп 5\02\02_databridge_python\tests\test_investigation.py", line 18, in test_db01_invalid_line_reported_not_success
+    self.assertNotEqual(res.status, "SUCCESS")
+AssertionError: 'SUCCESS' == 'SUCCESS'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=2)
