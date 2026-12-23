@@ -1,5 +1,5 @@
 # Техническое заключение
-Торяник Максим Александрович / 2023-ФГиИБ-ИСиТ-2б / 02_databridge_python / локальный репозиторий (тег `final`) / Python 3.10+
+Торяник Максим Александрович / 2023-ФГиИБ-ИСиТ-2б / 02_databridge_python / локальный репозиторий (тег `final`), удалённый репозиторий: https://github.com/saulg00dm4n/databridge-antipatterns-audit (тег `final`) / Python 3.10.4
 
 ## 1. Исходное состояние
 - Запуск: `python -m databridge.app` и `python -m unittest discover -s tests -v`.
